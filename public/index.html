@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queen</title>
+    <meta name="description" content="Queen — imported from EhsanHonarkar/Queen." />
+    <meta property="og:title" content="Queen" />
+    <meta property="og:description" content="Queen — imported from EhsanHonarkar/Queen." />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 3rem 1.5rem;
+        line-height: 1.6;
+        max-width: 720px;
+        margin-inline: auto;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 2rem;
+      }
+      p.subtitle {
+        margin: 0 0 2rem;
+        opacity: 0.75;
+      }
+      section {
+        margin-bottom: 1.5rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid rgba(128, 128, 128, 0.25);
+        border-radius: 8px;
+      }
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.7;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Queen</h1>
+      <p class="subtitle">Repository placeholder server running on port 3000. Add application files to replace this view.</p>
+      <section>
+        <h2>README.md</h2>
+        <pre id="readme">Loading…</pre>
+      </section>
+      <section>
+        <h2>LICENSE</h2>
+        <pre id="license">Loading…</pre>
+      </section>
+    </main>
+    <script>
+      fetch('/api/repo')
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById('readme').textContent = data.readme || '';
+          document.getElementById('license').textContent = data.license || '';
+        })
+        .catch(() => {
+          document.getElementById('readme').textContent = '# Queen';
+          document.getElementById('license').textContent = 'Unavailable';
+        });
+    </script>
+  </body>
+</html>
